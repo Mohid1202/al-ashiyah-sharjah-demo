@@ -252,9 +252,58 @@ footer.site p{margin-top:12px;font-size:13.5px}
  .mbar a{text-align:center;padding:17px 0 calc(17px + env(safe-area-inset-bottom));font:700 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--cream)}
  .mbar a:last-child{background:var(--saf);color:var(--iron)}
 }
+
+/* ===== LIVELY LAYER ===== */
+#loader{position:fixed;inset:0;z-index:200;background:#0E0B09;display:grid;place-items:center;transition:opacity .7s .1s,visibility .7s .1s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .lw{text-align:center}
+#loader svg{width:120px;height:120px;display:block;margin:0 auto}
+#loader circle.p{stroke-dasharray:340;stroke-dashoffset:340;animation:ld 1.3s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes ld{to{stroke-dashoffset:0}}
+#loader b{display:block;font:500 34px var(--disp);color:var(--cream);margin-top:18px;opacity:0;animation:fi .6s .5s forwards}
+#loader span{display:block;font:700 26px/1.8 var(--ur);color:var(--saf);opacity:0;animation:fi .6s .8s forwards}
+#prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#F6C66B,#E39A2D,#B5321F);z-index:120}
+#glowc{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,#E39A2D30,transparent 65%);pointer-events:none;z-index:1;mix-blend-mode:screen;opacity:0;transition:opacity .4s}
+@media(pointer:fine){body.mm #glowc{opacity:1}}
+.tapes{position:relative;height:190px;overflow:hidden;background:var(--paper);margin-top:-1px}
+.tape{position:absolute;left:-5%;width:110%;white-space:nowrap;overflow:hidden;padding:18px 0;box-shadow:0 20px 40px -20px #0006}
+.tape div{display:inline-block;animation:mq 26s linear infinite;font:500 italic 34px/1 var(--disp)}
+.tape div span{margin:0 26px}
+.tape div .u{font:700 28px/1 var(--ur);font-style:normal}
+.tape.a{top:34px;background:var(--saf);color:var(--iron);transform:rotate(-2.2deg)}
+.tape.b{top:96px;background:var(--iron);color:var(--saf);transform:rotate(1.8deg)}
+.tape.b div{animation-direction:reverse;animation-duration:32s}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sticky story */
+.iron.stick{height:320vh;padding:0}
+.iron.stick>.wrap{position:sticky;top:0;min-height:100vh;display:grid;align-items:center;padding-top:80px;padding-bottom:60px}
+.prog2{position:relative;padding-left:26px}
+.prog2::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:#F6EFE31a}
+.prog2 i{position:absolute;left:0;top:10px;width:2px;height:0;background:linear-gradient(#F6C66B,#E39A2D);box-shadow:0 0 12px #E39A2D;transition:height .25s}
+.steps li{transform:translateX(0);transition:opacity .5s,transform .5s}
+.steps li.on{transform:translateX(10px)}
+.steps li.on h4{color:var(--saf)}
+.bignum{font:500 italic clamp(120px,14vw,220px)/1 var(--disp);color:transparent;-webkit-text-stroke:1px #E39A2D66;position:absolute;right:30px;top:90px;pointer-events:none;transition:opacity .4s}
+.m{transform-style:preserve-3d;will-change:transform}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,#ffffff55 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::after{transform:translateX(120%)}
+.hero .seal{will-change:transform}
+.price .bar b{transition:opacity .6s 1s,transform .6s 1s;transform:translateY(10px)}
+.price.in .bar b{transform:none}
+.saf-band{background:var(--saf);color:var(--iron);padding:90px 0;text-align:center;position:relative;overflow:hidden}
+.saf-band p{font:500 italic clamp(30px,4.2vw,60px)/1.2 var(--disp);max-width:1000px;margin:0 auto}
+.saf-band p .ur{font-size:.75em}
+.saf-band small{display:block;font:700 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;margin-top:20px;font-style:normal}
+.saf-band .w{display:inline-block;opacity:.15;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.saf-band.in .w{opacity:1;transform:none}
+@media(max-width:980px){.iron.stick{height:auto;padding:96px 0}.iron.stick>.wrap{position:static;min-height:0;padding-top:0;padding-bottom:0}.bignum{display:none}.tapes{height:150px}.tape div{font-size:24px}.tape div .u{font-size:20px}.tape.b{top:80px}#glowc{display:none}}
+@media(prefers-reduced-motion:reduce){#loader{display:none}}
 </style>
 </head>
 <body>
+<div id="loader" aria-hidden="true"><div class="lw"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="#F6EFE31a" stroke-width="2"/><circle class="p" cx="60" cy="60" r="54" fill="none" stroke="#E39A2D" stroke-width="2" stroke-linecap="round" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" font-family="Playfair Display,serif" font-style="italic" font-size="22" fill="#F6EFE3">1997</text></svg><b>Al Ashiyah</b><span>حاجی چپلی کباب</span></div></div>
+<div id="prog"></div><div id="glowc"></div>
 <div class="strip"><div class="wrap"><span class="txt"><span class="dot" id="dot"></span><span id="stx"></span></span><span><span class="en">Bu Tina, Sharjah · A family recipe from Kohat</span><span class="ur">بو طینہ، شارجہ · کوہاٹ کی خاندانی ترکیب</span></span></div></div>
 
 <nav><div class="wrap">
@@ -291,6 +340,7 @@ footer.site p{margin-top:12px;font-size:13.5px}
   </div>
  </div>
 </header>
+<div class="tapes" aria-hidden="true"><div class="tape a"><div><span>Chapli Kabab</span>✦<span class="u">چپلی کباب</span>✦<span>Since 1997</span>✦<span>Bu Tina · Sharjah</span>✦<span class="u">کوہاٹ سے شارجہ</span>✦<span>Chapli Kabab</span>✦<span class="u">چپلی کباب</span>✦<span>Since 1997</span>✦<span>Bu Tina · Sharjah</span>✦<span class="u">کوہاٹ سے شارجہ</span>✦<span>Chapli Kabab</span>✦<span class="u">چپلی کباب</span>✦<span>Since 1997</span>✦<span>Bu Tina · Sharjah</span>✦<span class="u">کوہاٹ سے شارجہ</span>✦<span>Chapli Kabab</span>✦<span class="u">چپلی کباب</span>✦<span>Since 1997</span>✦<span>Bu Tina · Sharjah</span>✦<span class="u">کوہاٹ سے شارجہ</span>✦</div></div><div class="tape b"><div><span>Spicy</span>✦<span>Egg</span>✦<span>Classic</span>✦<span class="u">تیز</span>✦<span class="u">انڈا</span>✦<span>Fresh roti</span>✦<span>Green chutney</span>✦<span>Spicy</span>✦<span>Egg</span>✦<span>Classic</span>✦<span class="u">تیز</span>✦<span class="u">انڈا</span>✦<span>Fresh roti</span>✦<span>Green chutney</span>✦<span>Spicy</span>✦<span>Egg</span>✦<span>Classic</span>✦<span class="u">تیز</span>✦<span class="u">انڈا</span>✦<span>Fresh roti</span>✦<span>Green chutney</span>✦<span>Spicy</span>✦<span>Egg</span>✦<span>Classic</span>✦<span class="u">تیز</span>✦<span class="u">انڈا</span>✦<span>Fresh roti</span>✦<span>Green chutney</span>✦</div></div></div>
 
 <section id="story" class="story"><div class="wrap">
  <div class="sg">
@@ -310,7 +360,7 @@ footer.site p{margin-top:12px;font-size:13.5px}
  <div class="quote rv txt"><div class="q">“</div><div><p><span class="en">He wanted every musafir to have a good meal.</span><span class="ur">وہ چاہتے تھے کہ ہر مسافر اچھا کھانا کھائے۔</span></p><small><span class="en">Hafeez Al Rahman on his father · Gulf News, 2021</span><span class="ur">حفیظ الرحمٰن اپنے والد کے بارے میں · گلف نیوز، ۲۰۲۱</span></small></div></div>
 </div></section>
 
-<section class="iron"><div class="wrap ig">
+<section class="iron stick" id="ironsec"><div class="wrap ig"><div class="bignum" id="bignum">i.</div>
  <div class="rv txt">
   <div class="k"><span class="en">The iron pan</span><span class="ur">لوہے کا توا</span></div>
   <h2 class="t"><span class="en">Built from<br><i>ship steel.</i></span><span class="ur">جہاز کے فولاد<br>سے بنا توا</span></h2>
@@ -318,12 +368,12 @@ footer.site p{margin-top:12px;font-size:13.5px}
   <div class="facts"><div><b>1974</b><small class="en">arrived from Kohat</small><small class="ur">کوہاٹ سے آمد</small></div><div><b>1997</b><small class="en">first kabab sold</small><small class="ur">پہلا کباب</small></div><div><b>2</b><small class="en">generations</small><small class="ur">نسلیں</small></div></div>
  </div>
  <div class="rv txt">
-  <ul class="steps" id="steps">
+  <div class="prog2"><i id="sbar"></i><ul class="steps" id="steps">
    <li class="on"><b>i.</b><div><h4><span class="en">After Fajr</span><span class="ur">فجر کے بعد</span></h4><p><span class="en">The meat is prepared with the family spice mix.</span><span class="ur">گوشت خاندانی مصالحے کے ساتھ تیار کیا جاتا ہے۔</span></p></div></li>
    <li><b>ii.</b><div><h4><span class="en">Shaped by hand</span><span class="ur">ہاتھ سے تیار</span></h4><p><span class="en">Every kabab pressed flat, the old way.</span><span class="ur">ہر کباب پرانے طریقے سے ہاتھ سے چپٹا کیا جاتا ہے۔</span></p></div></li>
    <li><b>iii.</b><div><h4><span class="en">On the iron pan</span><span class="ur">توے پر</span></h4><p><span class="en">Fried until crisp at the edges and soft in the middle.</span><span class="ur">کناروں سے کرارا اور بیچ سے نرم ہونے تک تلا جاتا ہے۔</span></p></div></li>
    <li><b>iv.</b><div><h4><span class="en">Straight to you</span><span class="ur">سیدھا آپ تک</span></h4><p><span class="en">With hot roti and mint-coriander chutney.</span><span class="ur">گرم روٹی اور پودینے دھنیے کی چٹنی کے ساتھ۔</span></p></div></li>
-  </ul>
+  </ul></div>
  </div>
 </div></section>
 
@@ -341,6 +391,7 @@ footer.site p{margin-top:12px;font-size:13.5px}
  <p class="src"><span class="en">Price history as told to Gulf News and Khaleej Times. Today's price at the counter.</span><span class="ur">قیمتوں کی تاریخ گلف نیوز اور خلیج ٹائمز کے مطابق۔ آج کی قیمت دکان پر۔</span></p>
 </div></section>
 
+<section class="saf-band" id="band"><div class="wrap"><p class="en" id="bandp">“Simplicity yet tasty – no change in taste even after years and years.”</p><p class="ur">“سادگی بھی اور ذائقہ بھی – برسوں بعد بھی ذائقے میں کوئی فرق نہیں۔”</p><small><span class="en">Faisal · Zomato review</span><span class="ur">فیصل · زوماٹو ریویو</span></small></div></section>
 <section id="menu" class="menu"><div class="wrap">
  <div class="head rv"><div class="k"><span class="en">The menu</span><span class="ur">مینو</span></div>
  <h2 class="t"><span class="en">Three kababs.<br><i>Nothing else needed.</i></span><span class="ur">تین کباب<br>اور کچھ نہیں چاہیے</span></h2>
@@ -395,7 +446,6 @@ const Q=[
  ["Ultimate, loved one of the best chapli kebab ever tried.","Thamar · Google · Mar 2026"],
  ["Al Ashiyah Cafeteria is hands down the best spot in the UAE for authentic chapli kabab!","Shoaib H. · Google · 2022"],
  ["A crispy exterior giving way to a well-seasoned interior.","Muhammad Rizwan Q. · Google · Dec 2024"],
- ["Simplicity yet tasty – no change in taste even after years and years.","Faisal · Zomato"],
  ["It will be one of your simplest yet most satisfying meals ever.","Henna N. · Zomato"],
  ["Hands down the most iconic kebab spot in the whole of Sharjah.","Shabin A. · Google · Feb 2022"]];
 const DAYS={en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],ur:["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"]};
@@ -412,7 +462,22 @@ function quotes(){document.getElementById("qbox").innerHTML=Q.map((q,i)=>`<div c
  document.querySelectorAll("#qnav button").forEach(b=>b.onclick=()=>{qi=+b.dataset.i;showQ()})}
 function showQ(){document.querySelectorAll(".qq").forEach((e,i)=>e.classList.toggle("on",i===qi));document.querySelectorAll("#qnav button").forEach((e,i)=>e.classList.toggle("on",i===qi))}
 setInterval(()=>{qi=(qi+1)%Q.length;showQ()},6500);
-setInterval(()=>{const li=document.querySelectorAll("#steps li");st=(st+1)%li.length;li.forEach((e,i)=>e.classList.toggle("on",i===st))},2600);
+
+const sec=document.getElementById("ironsec"),lis=[...document.querySelectorAll("#steps li")],bn=document.getElementById("bignum"),sbar=document.getElementById("sbar"),romans=["i.","ii.","iii.","iv."];
+let mob=matchMedia("(max-width:980px)").matches;
+if(mob){setInterval(()=>{st=(st+1)%lis.length;lis.forEach((e,i)=>e.classList.toggle("on",i===st))},2600)}
+const seal=document.querySelector(".hero .seal"),prog=document.getElementById("prog");
+function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(y/h*100)+"%";
+ if(seal&&!mob)seal.style.transform=`translateY(${y*.18}px) rotate(${y*.04}deg)`;
+ if(!mob){const r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot));const k=Math.min(3,Math.floor(p*4));lis.forEach((e,i)=>e.classList.toggle("on",i===k));bn.textContent=romans[k];sbar.style.height=`calc(${p*100}% - ${p*20}px)`}}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+addEventListener("load",()=>setTimeout(()=>document.getElementById("loader").classList.add("done"),900));
+setTimeout(()=>document.getElementById("loader").classList.add("done"),2600);
+const g=document.getElementById("glowc");let gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy;
+addEventListener("mousemove",e=>{tx=e.clientX;ty=e.clientY;document.body.classList.add("mm")});
+(function gl(){gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;g.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(gl)})();
+document.querySelectorAll(".m").forEach(c=>{c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`});c.addEventListener("mouseleave",()=>c.style.transform="")});
+const bp=document.getElementById("bandp");bp.innerHTML=bp.textContent.split(" ").map((w,i)=>`<span class="w" style="transition-delay:${i*.06}s">${w}</span>`).join(" ");
 function render(){document.documentElement.lang=L==="ur"?"ur":"en";document.body.classList.toggle("lur",L==="ur");hours(status())}
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{L=b.dataset.l;document.querySelectorAll(".lang button").forEach(x=>x.classList.toggle("on",x===b));render()});
 if(/lang=ur/.test(location.search)){L="ur";document.querySelectorAll(".lang button").forEach(x=>x.classList.toggle("on",x.dataset.l==="ur"))}
@@ -427,7 +492,7 @@ for(let i=0;i<90;i++){const p=mk();p.l=Math.random()*p.m;P.push(p)}
 function f(){x.clearRect(0,0,W,H);for(const p of P){p.l++;p.x+=p.vx+Math.sin((p.l+p.r*50)/30)*.25;p.y+=p.vy;const a=Math.max(0,1-p.l/p.m);x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`rgba(${240},${150+Math.round(60*a)},${60},${a*.9})`;x.shadowColor="#F2A13A";x.shadowBlur=8;x.fill();if(p.l>p.m||p.y<-10)Object.assign(p,mk(),{l:0})}requestAnimationFrame(f)}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches)f()})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2});
-document.querySelectorAll(".rv,.price").forEach(el=>io.observe(el));
+document.querySelectorAll(".rv,.price,#band").forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
